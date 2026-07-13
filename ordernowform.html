@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0D0C0A" />
+    <title>STRYVO — Order Form</title>
+    <meta name="description" content="Complete your STRYVO order — secure checkout for premium hoodies and jackets." />
+    <link rel="icon" type="image/png" href="set.IMG/logooo.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="STRYVO" />
+    <meta property="og:title" content="STRYVO — Order Form" />
+    <meta property="og:description" content="Secure checkout for STRYVO's FW26 collection." />
+    <meta property="og:image" content="images/BACKGROUND%20BANNER.jpg" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet" />
+
+    <!-- Bootstrap 5.3.8 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <!-- Font Awesome 4.7 (for payment icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+
+    <style>
+        /* ============================================================
+               STRYVO — LUXURY DESIGN SYSTEM (shared with Home)
+               ============================================================ */
+        :root {
+            --ink: #0D0C0A;
+            --ink-raised: #161310;
+            --ink-raised-2: #1D1913;
+            --ink-line: rgba(236, 228, 214, .08);
+            --ink-line-strong: rgba(236, 228, 214, .20);
+            --bone: #ECE4D6;
+            --bone-dim: #C9BDAA;
+            --stone: #93897A;
+            --signal: #C65D2E;
+            --signal-light: #E1875A;
+            --signal-tint: rgba(198, 93, 46, .12);
+
+            --f-display: 'Space Grotesk', sans-serif;
+            --f-accent: 'Fraunces', serif;
+            --f-body: 'Manrope', sans-serif;
+            --f-mono: 'JetBrains Mono', monospace;
+
+            --ease: cubic-bezier(.16, 1, .3, 1);
+            --pad: clamp(20px, 5vw, 64px);
+            --radius: 2px;
+            --radius-lg: 6px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            *,
+            *::before,
+            *::after {
+                animation-duration: .001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .001ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        body {
+            background: var(--ink);
+            color: var(--bone);
+            font-family: var(--f-body);
+            font-size: 1rem;
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        button {
+            font-family: inherit;
+        }
+        ::selection {
+            background: var(--signal);
+            color: var(--bone);
+        }
+
+        .container {
+            max-width: 1320px;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible {
+            outline: 1.5px solid var(--signal-light);
+            outline-offset: 3px;
+        }
+
+        /* ===== Type ===== */
+        .eyebrow {
+            font-family: var(--f-mono);
+            font-size: .70rem;
+            letter-spacing: .20em;
+            text-transform: uppercase;
+            color: var(--signal-light);
+            display: inline-flex;
+            align-items: center;
+            gap: .7em;
+        }
+        .eyebrow::before {
+            content: '';
+            width: 18px;
+            height: 1px;
+            background: var(--signal-light);
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .display-headline {
+            font-family: var(--f-display);
+            font-weight: 600;
+            letter-spacing: -.015em;
+            line-height: 1.05;
+            color: var(--bone);
+            margin: 0;
+        }
+        .display-headline em {
+            font-family: var(--f-accent);
+            font-style: italic;
+            font-weight: 500;
+        }
+        .display-headline--lg {
+            font-size: clamp(1.9rem, 3.8vw, 3.2rem);
+        }
+
+        .section-lead {
+            color: var(--bone-dim);
+            font-weight: 300;
+            font-size: clamp(1rem, 1.5vw, 1.15rem);
+            line-height: 1.75;
+        }
+        .text-stone {
+            color: var(--stone);
+        }
+
+        .section-py {
+            padding-block: clamp(64px, 9vw, 132px);
+        }
+
+        /* ===== Buttons ===== */
+        .btn {
+            border-radius: var(--radius);
+        }
+        .btn-stryvo {
+            --bs-btn-color: var(--ink);
+            --bs-btn-bg: var(--bone);
+            --bs-btn-border-color: var(--bone);
+            --bs-btn-hover-color: var(--ink);
+            --bs-btn-hover-bg: var(--signal-light);
+            --bs-btn-hover-border-color: var(--signal-light);
+            --bs-btn-active-color: var(--ink);
+            --bs-btn-active-bg: var(--signal);
+            --bs-btn-active-border-color: var(--signal);
+            --bs-btn-focus-shadow-rgb: 198, 93, 46;
+            --bs-btn-padding-x: 2rem;
+            --bs-btn-padding-y: .95rem;
+            font-family: var(--f-mono);
+            font-size: .70rem;
+            font-weight: 500;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            transition: background-color .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease), transform .4s var(--ease), box-shadow .4s var(--ease);
+        }
+        .btn-stryvo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(198, 93, 46, .18);
+        }
+
+        /* ===== Underline grow ===== */
+        .u-grow {
+            position: relative;
+        }
+        .u-grow::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 100%;
+            bottom: -4px;
+            height: 1px;
+            background: var(--signal-light);
+            transition: right .4s var(--ease);
+        }
+        .u-grow:hover::after {
+            right: 0;
+        }
+
+        /* ===== Skip link ===== */
+        .skip-link {
+            position: absolute;
+            left: -999px;
+            top: auto;
+            background: var(--bone);
+            color: var(--ink);
+            padding: .9rem 1.4rem;
+            z-index: 2000;
+            font-family: var(--f-mono);
+            font-size: .8rem;
+            letter-spacing: .05em;
+        }
+        .skip-link:focus {
+            left: 16px;
+            top: 16px;
+        }
+
+        /* ===== Utility bar ===== */
+        .utility-bar {
+            background: var(--ink-raised);
+            border-bottom: 1px solid var(--ink-line);
+            text-align: center;
+            padding: .5rem 1rem;
+            font-family: var(--f-mono);
+            font-size: .66rem;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--stone);
+        }
+        .utility-bar strong {
+            color: var(--bone-dim);
+            font-weight: 500;
+        }
+
+        /* ===== Nav ===== */
+        .site-nav {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            background: transparent;
+            border-bottom: 1px solid transparent;
+            transition: background-color .5s var(--ease), border-color .5s var(--ease), backdrop-filter .5s var(--ease);
+        }
+        .site-nav.is-scrolled {
+            background: rgba(13, 12, 10, .88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom-color: var(--ink-line);
+        }
+        .site-nav__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-block: 1.1rem;
+        }
+        .site-nav__logo img {
+            height: 30px;
+            width: auto;
+            display: block;
+        }
+        .site-nav__links {
+            display: flex;
+            align-items: center;
+            gap: clamp(1.2rem, 2.2vw, 2.4rem);
+        }
+        .site-nav__links a {
+            font-family: var(--f-mono);
+            font-size: .74rem;
+            letter-spacing: .04em;
+            display: inline-flex;
+            align-items: baseline;
+            gap: .3rem;
+            padding-bottom: 4px;
+            color: var(--bone-dim);
+            transition: color .35s var(--ease);
+        }
+        .site-nav__links a:hover {
+            color: var(--bone);
+        }
+        .site-nav__links a.active {
+            color: var(--bone);
+            border-bottom: 1px solid var(--signal-light);
+        }
+        .site-nav__actions {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+        .site-nav__bag {
+            position: relative;
+            color: var(--bone);
+            display: inline-flex;
+        }
+        .site-nav__bag .icon {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.4;
+            flex-shrink: 0;
+        }
+
+        .nav-toggle {
+            width: 38px;
+            height: 30px;
+            position: relative;
+            background: none;
+            border: 0;
+            padding: 0;
+            cursor: pointer;
+        }
+        .nav-toggle span {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 1.5px;
+            background: var(--bone);
+            transition: transform .4s var(--ease), opacity .4s var(--ease), top .4s var(--ease);
+        }
+        .nav-toggle span:nth-child(1) {
+            top: 8px;
+        }
+        .nav-toggle span:nth-child(2) {
+            top: 15px;
+        }
+        .nav-toggle span:nth-child(3) {
+            top: 22px;
+        }
+        .nav-toggle.is-open span:nth-child(1) {
+            top: 15px;
+            transform: rotate(45deg);
+        }
+        .nav-toggle.is-open span:nth-child(2) {
+            opacity: 0;
+        }
+        .nav-toggle.is-open span:nth-child(3) {
+            top: 15px;
+            transform: rotate(-45deg);
+        }
+
+        #mobileNav {
+            --bs-offcanvas-width: min(86vw, 380px);
+            background: var(--ink-raised);
+            color: var(--bone);
+            border-left: 1px solid var(--ink-line);
+        }
+        #mobileNav .offcanvas-header {
+            border-bottom: 1px solid var(--ink-line);
+            padding: 1.4rem var(--pad);
+        }
+        #mobileNav .offcanvas-body {
+            padding: 1.4rem var(--pad) 2rem;
+        }
+        .mobile-nav__links a {
+            display: flex;
+            align-items: baseline;
+            gap: .9rem;
+            padding: .85rem 0;
+            border-bottom: 1px solid var(--ink-line);
+            font-family: var(--f-display);
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: var(--bone);
+        }
+        .mobile-nav__social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2.4rem;
+        }
+        .mobile-nav__social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--ink-line-strong);
+            border-radius: 50%;
+            transition: border-color .3s var(--ease), background-color .3s var(--ease);
+            color: var(--bone);
+        }
+        .mobile-nav__social a:hover {
+            border-color: var(--signal-light);
+            background: var(--signal-tint);
+        }
+        .mobile-nav__social svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.6;
+        }
+
+        /* ===== Form Styles ===== */
+        .form-container {
+            background: var(--ink-raised);
+            border: 1px solid var(--ink-line);
+            border-radius: var(--radius-lg);
+            padding: 2rem 1.8rem;
+        }
+        .form-container h3 {
+            font-family: var(--f-display);
+            font-weight: 600;
+            font-size: 1.4rem;
+            color: var(--bone);
+            margin-bottom: 1.2rem;
+        }
+        .form-container label {
+            font-family: var(--f-mono);
+            font-size: .72rem;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            color: var(--bone-dim);
+            margin-bottom: .4rem;
+            display: block;
+        }
+        .form-container .form-control {
+            background: var(--ink-raised-2);
+            border: 1px solid var(--ink-line-strong);
+            border-radius: var(--radius);
+            color: var(--bone);
+            font-family: var(--f-body);
+            font-size: .95rem;
+            padding: .7rem 1rem;
+            transition: border-color .3s var(--ease), box-shadow .3s var(--ease);
+            width: 100%;
+            margin-bottom: 1.2rem;
+        }
+        .form-container .form-control:focus {
+            border-color: var(--signal-light);
+            box-shadow: 0 0 0 3px rgba(198, 93, 46, .15);
+            outline: 0;
+        }
+        .form-container .form-control::placeholder {
+            color: var(--stone);
+            opacity: 0.7;
+        }
+
+        .form-container .icon-container {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: .8rem;
+            color: var(--bone-dim);
+        }
+        .form-container .icon-container i {
+            transition: color .3s var(--ease);
+        }
+        .form-container .icon-container i:hover {
+            color: var(--bone);
+        }
+
+        .form-container .form-check {
+            margin: 1.2rem 0 0.8rem;
+        }
+        .form-container .form-check-input {
+            background-color: var(--ink-raised-2);
+            border: 1px solid var(--ink-line-strong);
+            border-radius: var(--radius);
+        }
+        .form-container .form-check-input:checked {
+            background-color: var(--signal-light);
+            border-color: var(--signal-light);
+        }
+        .form-container .form-check-label {
+            font-family: var(--f-body);
+            font-size: .9rem;
+            color: var(--bone-dim);
+            margin-left: .4rem;
+        }
+
+        .form-container .btn-submit {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        /* Cart summary */
+        .cart-summary {
+            background: var(--ink-raised);
+            border: 1px solid var(--ink-line);
+            border-radius: var(--radius-lg);
+            padding: 1.8rem 1.5rem;
+        }
+        .cart-summary h4 {
+            font-family: var(--f-display);
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--bone);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+        }
+        .cart-summary h4 .price {
+            font-family: var(--f-mono);
+            font-size: .9rem;
+            color: var(--stone);
+        }
+        .cart-summary .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: .6rem 0;
+            border-bottom: 1px solid var(--ink-line);
+            font-size: .9rem;
+            color: var(--bone-dim);
+        }
+        .cart-summary .cart-item a {
+            color: var(--bone);
+            transition: color .3s var(--ease);
+        }
+        .cart-summary .cart-item a:hover {
+            color: var(--signal-light);
+        }
+        .cart-summary .cart-item .price {
+            color: var(--stone);
+        }
+        .cart-summary hr {
+            border-color: var(--ink-line);
+            margin: 1rem 0;
+        }
+        .cart-summary .total {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--f-display);
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--bone);
+        }
+        .cart-summary .total .price {
+            color: var(--bone);
+        }
+
+        /* ===== Footer ===== */
+        .site-footer {
+            padding-block: clamp(56px, 8vw, 96px) 0;
+        }
+        .footer-brand img {
+            height: 32px;
+            width: auto;
+            margin-bottom: 1.2rem;
+            display: block;
+        }
+        .footer-brand p {
+            color: var(--stone);
+            font-size: .9rem;
+            max-width: 34ch;
+            line-height: 1.75;
+        }
+        .footer-heading {
+            font-family: var(--f-mono);
+            font-size: .68rem;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--stone);
+            margin-bottom: 1.2rem;
+        }
+        .footer-links li {
+            margin-bottom: .7rem;
+        }
+        .footer-links a {
+            font-size: .9rem;
+            color: var(--bone-dim);
+            transition: color .3s var(--ease);
+        }
+        .footer-links a:hover {
+            color: var(--bone);
+        }
+
+        .newsletter-form {
+            display: flex;
+            align-items: flex-end;
+            gap: .75rem;
+            border-bottom: 1px solid var(--ink-line-strong);
+            padding-bottom: .5rem;
+        }
+        .newsletter-form input {
+            flex: 1;
+            background: transparent;
+            border: 0;
+            color: var(--bone);
+            font-family: var(--f-body);
+            font-size: .95rem;
+            padding: .4rem 0;
+        }
+        .newsletter-form input::placeholder {
+            color: var(--stone);
+        }
+        .newsletter-form input:focus {
+            outline: 0;
+        }
+        .newsletter-form button {
+            background: none;
+            border: 0;
+            color: var(--bone);
+            display: inline-flex;
+            padding: .3rem;
+            transition: transform .35s var(--ease), color .35s var(--ease);
+            cursor: pointer;
+        }
+        .newsletter-form button:hover {
+            color: var(--signal-light);
+            transform: translateX(3px);
+        }
+        .newsletter-note {
+            font-size: .76rem;
+            color: var(--signal-light);
+            margin-top: .7rem;
+            min-height: 1.2em;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: .8rem;
+            margin-top: 1.6rem;
+        }
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--ink-line-strong);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color .35s var(--ease), background-color .35s var(--ease), transform .35s var(--ease);
+            color: var(--bone);
+        }
+        .footer-social a:hover {
+            border-color: var(--signal-light);
+            background: var(--signal-tint);
+            transform: translateY(-2px);
+        }
+        .footer-social svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.6;
+            transition: stroke .3s var(--ease);
+        }
+        .footer-social a:hover svg {
+            stroke: var(--signal-light);
+        }
+
+        .footer-bottom {
+            margin-top: clamp(48px, 7vw, 80px);
+            border-top: 1px solid var(--ink-line);
+            padding-block: 1.6rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            justify-content: space-between;
+            font-family: var(--f-mono);
+            font-size: .70rem;
+            color: var(--stone);
+            letter-spacing: .04em;
+        }
+        .footer-bottom__legal {
+            display: flex;
+            gap: 1.6rem;
+        }
+        .footer-bottom__legal a {
+            color: var(--stone);
+            transition: color .3s var(--ease);
+        }
+        .footer-bottom__legal a:hover {
+            color: var(--bone-dim);
+        }
+
+        /* ===== Scroll reveal ===== */
+        [data-reveal] {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity .85s var(--ease), transform .85s var(--ease);
+        }
+        [data-reveal].is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 575.98px) {
+            .form-container {
+                padding: 1.2rem 1rem;
+            }
+            .cart-summary {
+                padding: 1.2rem 1rem;
+            }
+            .footer-social a {
+                width: 36px;
+                height: 36px;
+            }
+            .footer-social svg {
+                width: 16px;
+                height: 16px;
+            }
+        }
+
+        @media (max-width: 991.98px) {
+            .site-nav__links {
+                display: none !important;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .nav-toggle {
+                display: none !important;
+            }
+        }
+
+        /* Override Bootstrap row margins for form layout */
+        .form-row-custom {
+            margin-left: -8px;
+            margin-right: -8px;
+        }
+        .form-row-custom>[class*="col-"] {
+            padding-left: 8px;
+            padding-right: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <!-- ===== UTILITY BAR ===== -->
+    <div class="utility-bar">
+        <strong>FW26 Collection</strong> &nbsp;—&nbsp; Complimentary shipping on orders over $150
+    </div>
+
+    <!-- ===== NAV ===== -->
+    <header class="site-nav" id="siteNav">
+        <div class="container">
+            <div class="site-nav__inner">
+                <a href="index.html" class="site-nav__logo" aria-label="STRYVO — home">
+                    <img src="set.IMG/logooo.png" alt="STRYVO" />
+                </a>
+
+                <nav class="site-nav__links" aria-label="Primary">
+                    <a href="index.html">Home</a>
+                    <a href="aboutus.html">About</a>
+                    <a href="product.html">Collection</a>
+                    <a href="ordernow.html" class="active">Order</a>
+                    <a href="latest.html">Latest</a>
+                    <a href="updatenow.html">Updates</a>
+                    <a href="contectus.html">Contact</a>
+                </nav>
+
+                <div class="site-nav__actions">
+                    <a href="ordernow.html" class="site-nav__bag" aria-label="Order now">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                    </a>
+                    <button class="nav-toggle" id="navToggleBtn" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-expanded="false" aria-label="Open menu">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== MOBILE NAV ===== -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel">
+        <div class="offcanvas-header">
+            <span id="mobileNavLabel" class="site-nav__logo"><img src="set.IMG/logooo.png" alt="STRYVO" style="height:26px;" /></span>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <nav class="mobile-nav__links" aria-label="Mobile primary">
+                <a href="index.html">Home</a>
+                <a href="aboutus.html">About</a>
+                <a href="product.html">Collection</a>
+                <a href="ordernow.html">Order</a>
+                <a href="latest.html">Latest</a>
+                <a href="updatenow.html">Updates</a>
+                <a href="contectus.html">Contact</a>
+            </nav>
+            <div class="mobile-nav__social">
+                <a href="https://x.com/" aria-label="STRYVO on Twitter">
+                    <svg viewBox="0 0 24 24"><path d="M22 4.5a8.7 8.7 0 0 1-2.6.8 4.6 4.6 0 0 0 2-2.5 9 9 0 0 1-2.8 1.1 4.5 4.5 0 0 0-7.7 4.1A12.8 12.8 0 0 1 3 3.2a4.5 4.5 0 0 0 1.4 6A4.5 4.5 0 0 1 2.2 8v.1a4.5 4.5 0 0 0 3.6 4.4 4.5 4.5 0 0 1-2 .1 4.5 4.5 0 0 0 4.2 3.1 9 9 0 0 1-5.6 2 12.8 12.8 0 0 0 6.9 2c8.3 0 12.8-6.9 12.8-12.8v-.6a9.2 9.2 0 0 0 2.2-2.3z"/></svg>
+                </a>
+                <a href="https://www.youtube.com/" aria-label="STRYVO on YouTube">
+                    <svg viewBox="0 0 24 24"><path d="M21.5 7.5a2.5 2.5 0 0 0-1.8-1.8C18.1 5.2 12 5.2 12 5.2s-6.1 0-7.7.5a2.5 2.5 0 0 0-1.8 1.8C2 9.1 2 12 2 12s0 2.9.5 4.5a2.5 2.5 0 0 0 1.8 1.8c1.6.5 7.7.5 7.7.5s6.1 0 7.7-.5a2.5 2.5 0 0 0 1.8-1.8c.5-1.6.5-4.5.5-4.5s0-2.9-.5-4.5zM9.8 15V9l5.2 3z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/" aria-label="STRYVO on Instagram">
+                    <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="18.5" cy="5.5" r="1.2"/></svg>
+                </a>
+                <a href="https://www.facebook.com/" aria-label="STRYVO on Facebook">
+                    <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7h-2.6V12h2.6V9.8c0-2.6 1.5-4 3.9-4 1.1 0 2.3.2 2.3.2v2.5h-1.3c-1.3 0-1.7.8-1.7 1.6V12h2.9l-.5 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <main id="main">
+
+        <!-- ===== FORM SECTION ===== -->
+        <section class="section-py">
+            <div class="container">
+                <div class="row justify-content-center" data-reveal>
+                    <div class="col-lg-10">
+                        <div class="text-center mb-5">
+                            <span class="eyebrow">Secure Checkout</span>
+                            <h1 class="display-headline display-headline--lg mt-3">Complete Your <em>Order</em></h1>
+                            <p class="section-lead mt-3">Fill in your details and payment information to finalize your purchase.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4" data-reveal>
+                    <!-- Billing & Payment Form -->
+                    <div class="col-lg-8">
+                        <div class="form-container">
+                            <form id="checkoutForm" novalidate>
+                                <div class="row form-row-custom">
+                                    <div class="col-12 col-md-6">
+                                        <h3>Billing Address</h3>
+                                        <label for="fname"><i class="fa fa-user" style="margin-right:6px;"></i> Full Name</label>
+                                        <input type="text" id="fname" name="firstname" class="form-control" placeholder="John Doe" required />
+
+                                        <label for="email"><i class="fa fa-envelope" style="margin-right:6px;"></i> Email</label>
+                                        <input type="text" id="email" name="email" class="form-control" placeholder="john@example.com" required />
+
+                                        <label for="adr"><i class="fa fa-address-card-o" style="margin-right:6px;"></i> Address</label>
+                                        <input type="text" id="adr" name="address" class="form-control" placeholder="542 W. 15th Street" required />
+
+                                        <label for="city"><i class="fa fa-institution" style="margin-right:6px;"></i> City</label>
+                                        <input type="text" id="city" name="city" class="form-control" placeholder="New York" required />
+
+                                        <div class="row form-row-custom">
+                                            <div class="col-6">
+                                                <label for="state">State</label>
+                                                <input type="text" id="state" name="state" class="form-control" placeholder="NY" />
+                                            </div>
+                                            <div class="col-6">
+                                                <label for="zip">Zip</label>
+                                                <input type="text" id="zip" name="zip" class="form-control" placeholder="10001" />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <h3>Payment</h3>
+                                        <label>Accepted Cards</label>
+                                        <div class="icon-container">
+                                            <i class="fa fa-cc-visa" style="color:navy;"></i>
+                                            <i class="fa fa-cc-amex" style="color:blue;"></i>
+                                            <i class="fa fa-cc-mastercard" style="color:red;"></i>
+                                            <i class="fa fa-cc-discover" style="color:orange;"></i>
+                                        </div>
+
+                                        <label for="cname">Name on Card</label>
+                                        <input type="text" id="cname" name="cardname" class="form-control" placeholder="John Doe" required />
+
+                                        <label for="ccnum">Credit card number</label>
+                                        <input type="text" id="ccnum" name="cardnumber" class="form-control" placeholder="1111-2222-3333-4444" required />
+
+                                        <label for="expmonth">Exp Month</label>
+                                        <input type="text" id="expmonth" name="expmonth" class="form-control" placeholder="September" required />
+
+                                        <div class="row form-row-custom">
+                                            <div class="col-6">
+                                                <label for="expyear">Exp Year</label>
+                                                <input type="text" id="expyear" name="expyear" class="form-control" placeholder="2028" />
+                                            </div>
+                                            <div class="col-6">
+                                                <label for="cvv">CVV</label>
+                                                <input type="text" id="cvv" name="cvv" class="form-control" placeholder="352" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="sameadr" name="sameadr" checked />
+                                    <label class="form-check-label" for="sameadr">Shipping address same as billing</label>
+                                </div>
+
+                                <button type="submit" class="btn btn-stryvo btn-submit">Continue to Checkout</button>
+                                <p class="newsletter-note" id="checkoutNote" aria-live="polite"></p>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Cart Summary -->
+                    <div class="col-lg-4">
+                        <div class="cart-summary">
+                            <h4>
+                                Cart
+                                <span class="price"><i class="fa fa-shopping-cart"></i> <b>4</b></span>
+                            </h4>
+                            <div class="cart-item">
+                                <a href="product.html">Drift Hoodie</a>
+                                <span class="price">$15</span>
+                            </div>
+                            <div class="cart-item">
+                                <a href="product.html">Vector Shell</a>
+                                <span class="price">$5</span>
+                            </div>
+                            <div class="cart-item">
+                                <a href="product.html">Fulcrum Hoodie</a>
+                                <span class="price">$8</span>
+                            </div>
+                            <div class="cart-item">
+                                <a href="product.html">Traverse Jacket</a>
+                                <span class="price">$2</span>
+                            </div>
+                            <hr />
+                            <div class="total">
+                                <span>Total</span>
+                                <span class="price"><b>$30</b></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row gy-5">
+                <div class="col-lg-4">
+                    <div class="footer-brand">
+                        <img src="set.IMG/logooo.png" alt="STRYVO" style="width:180px;height:180px;object-fit:contain;" />
+                        <p>STRYVO engineers hoodies and jackets for those who don&rsquo;t stand still — cut with precision, finished with care, and made in small, considered runs.</p>
+                        <div class="footer-social">
+                            <a href="https://x.com/" aria-label="STRYVO on Twitter">
+                                <svg viewBox="0 0 24 24"><path d="M22 4.5a8.7 8.7 0 0 1-2.6.8 4.6 4.6 0 0 0 2-2.5 9 9 0 0 1-2.8 1.1 4.5 4.5 0 0 0-7.7 4.1A12.8 12.8 0 0 1 3 3.2a4.5 4.5 0 0 0 1.4 6A4.5 4.5 0 0 1 2.2 8v.1a4.5 4.5 0 0 0 3.6 4.4 4.5 4.5 0 0 1-2 .1 4.5 4.5 0 0 0 4.2 3.1 9 9 0 0 1-5.6 2 12.8 12.8 0 0 0 6.9 2c8.3 0 12.8-6.9 12.8-12.8v-.6a9.2 9.2 0 0 0 2.2-2.3z"/></svg>
+                            </a>
+                            <a href="https://www.youtube.com/" aria-label="STRYVO on YouTube">
+                                <svg viewBox="0 0 24 24"><path d="M21.5 7.5a2.5 2.5 0 0 0-1.8-1.8C18.1 5.2 12 5.2 12 5.2s-6.1 0-7.7.5a2.5 2.5 0 0 0-1.8 1.8C2 9.1 2 12 2 12s0 2.9.5 4.5a2.5 2.5 0 0 0 1.8 1.8c1.6.5 7.7.5 7.7.5s6.1 0 7.7-.5a2.5 2.5 0 0 0 1.8-1.8c.5-1.6.5-4.5.5-4.5s0-2.9-.5-4.5zM9.8 15V9l5.2 3z"/></svg>
+                            </a>
+                            <a href="https://www.instagram.com/" aria-label="STRYVO on Instagram">
+                                <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="18.5" cy="5.5" r="1.2"/></svg>
+                            </a>
+                            <a href="https://www.facebook.com/" aria-label="STRYVO on Facebook">
+                                <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7h-2.6V12h2.6V9.8c0-2.6 1.5-4 3.9-4 1.1 0 2.3.2 2.3.2v2.5h-1.3c-1.3 0-1.7.8-1.7 1.6V12h2.9l-.5 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-2">
+                    <div class="footer-heading">Explore</div>
+                    <ul class="footer-links">
+                        <li><a href="index.html" class="u-grow">Home</a></li>
+                        <li><a href="aboutus.html" class="u-grow">About</a></li>
+                        <li><a href="product.html" class="u-grow">Collection</a></li>
+                        <li><a href="latest.html" class="u-grow">Latest</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-lg-2">
+                    <div class="footer-heading">Support</div>
+                    <ul class="footer-links">
+                        <li><a href="ordernowform.html" class="u-grow">Order Now</a></li>
+                        <li><a href="updatenow.html" class="u-grow">Updates</a></li>
+                        <li><a href="contectus.html" class="u-grow">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="footer-heading">Stay Informed</div>
+                    <p class="text-stone" style="font-size:.9rem;">Early access to new drops, restocks, and exclusive releases — no noise, just the essentials.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Email address" aria-label="Email address" required />
+                        <button type="submit" aria-label="Subscribe">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="width:20px;height:20px;"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </button>
+                    </form>
+                    <p class="newsletter-note" id="newsletterNote" aria-live="polite"></p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; <span id="year">2026</span> STRYVO. All rights reserved.</span>
+                <div class="footer-bottom__legal">
+                    <a href="index.html">Privacy Policy</a>
+                    <a href="index.html">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    </script>
+
+    <script>
+        (function() {
+            'use strict';
+
+            /* Footer year */
+            var y = document.getElementById('year');
+            if (y) y.textContent = new Date().getFullYear();
+
+            /* Nav scroll state */
+            var nav = document.getElementById('siteNav');
+
+            function onScroll() {
+                if (!nav) return;
+                if (window.scrollY > 24) nav.classList.add('is-scrolled');
+                else nav.classList.remove('is-scrolled');
+            }
+            onScroll();
+            window.addEventListener('scroll', onScroll, { passive: true });
+
+            /* Mobile nav toggle */
+            var mobileNav = document.getElementById('mobileNav');
+            var toggleBtn = document.getElementById('navToggleBtn');
+            if (mobileNav && toggleBtn) {
+                mobileNav.addEventListener('show.bs.offcanvas', function() {
+                    toggleBtn.classList.add('is-open');
+                    toggleBtn.setAttribute('aria-expanded', 'true');
+                });
+                mobileNav.addEventListener('hidden.bs.offcanvas', function() {
+                    toggleBtn.classList.remove('is-open');
+                    toggleBtn.setAttribute('aria-expanded', 'false');
+                });
+            }
+
+            /* Scroll reveal */
+            var revealEls = document.querySelectorAll('[data-reveal]');
+            var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if ('IntersectionObserver' in window && revealEls.length && !reduceMotion) {
+                var io = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry, i) {
+                        if (entry.isIntersecting) {
+                            setTimeout(function() {
+                                entry.target.classList.add('is-visible');
+                            }, (i % 5) * 70);
+                            io.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+                revealEls.forEach(function(el) { io.observe(el); });
+            } else {
+                revealEls.forEach(function(el) { el.classList.add('is-visible'); });
+            }
+
+            /* Newsletter */
+            var form = document.getElementById('newsletterForm');
+            var note = document.getElementById('newsletterNote');
+            if (form && note) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    var input = form.querySelector('input[type="email"]');
+                    if (input && input.value) {
+                        note.textContent = "You're on the list.";
+                        form.reset();
+                        setTimeout(function() { note.textContent = ''; }, 4000);
+                    }
+                });
+            }
+
+            /* Demo checkout */
+            var checkoutForm = document.getElementById('checkoutForm');
+            var checkoutNote = document.getElementById('checkoutNote');
+            if (checkoutForm && checkoutNote) {
+                checkoutForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    if (!checkoutForm.checkValidity()) {
+                        checkoutForm.reportValidity();
+                        return;
+                    }
+                    checkoutNote.textContent = 'Order request captured locally. We will contact you shortly.';
+                    checkoutForm.reset();
+                    setTimeout(function() { checkoutNote.textContent = ''; }, 5000);
+                });
+            }
+
+        })();
+    </script>
+
+</body>
+</html>

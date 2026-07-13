@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0D0C0A" />
+    <title>STRYVO — About Us</title>
+    <meta name="description" content="STRYVO is one of the most prestigious institutes in Karachi, supporting educational and career progression since 1991." />
+    <link rel="icon" type="image/png" href="set.IMG/logooo.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="STRYVO" />
+    <meta property="og:title" content="STRYVO — About Us" />
+    <meta property="og:description" content="STRYVO is one of the most prestigious institutes in Karachi, supporting educational and career progression since 1991." />
+    <meta property="og:image" content="images/BACKGROUND%20BANNER.jpg" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet" />
+
+    <!-- Bootstrap 5.3.8 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <!-- Amazing Slider -->
+    <script src="sliderengine/jquery.js"></script>
+    <script src="sliderengine/amazingslider.js"></script>
+    <link rel="stylesheet" type="text/css" href="sliderengine/amazingslider-1.css" />
+    <script src="sliderengine/initslider-1.js"></script>
+
+    <style>
+        /* ============================================================
+               STRYVO — LUXURY DESIGN SYSTEM (shared with Home)
+               ============================================================ */
+        :root {
+            --ink: #0D0C0A;
+            --ink-raised: #161310;
+            --ink-raised-2: #1D1913;
+            --ink-line: rgba(236, 228, 214, .08);
+            --ink-line-strong: rgba(236, 228, 214, .20);
+            --bone: #ECE4D6;
+            --bone-dim: #C9BDAA;
+            --stone: #93897A;
+            --signal: #C65D2E;
+            --signal-light: #E1875A;
+            --signal-tint: rgba(198, 93, 46, .12);
+
+            --f-display: 'Space Grotesk', sans-serif;
+            --f-accent: 'Fraunces', serif;
+            --f-body: 'Manrope', sans-serif;
+            --f-mono: 'JetBrains Mono', monospace;
+
+            --ease: cubic-bezier(.16, 1, .3, 1);
+            --pad: clamp(20px, 5vw, 64px);
+            --radius: 2px;
+            --radius-lg: 6px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            *,
+            *::before,
+            *::after {
+                animation-duration: .001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .001ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        body {
+            background: var(--ink);
+            color: var(--bone);
+            font-family: var(--f-body);
+            font-size: 1rem;
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        button {
+            font-family: inherit;
+        }
+        ::selection {
+            background: var(--signal);
+            color: var(--bone);
+        }
+
+        .container {
+            max-width: 1320px;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible {
+            outline: 1.5px solid var(--signal-light);
+            outline-offset: 3px;
+        }
+
+        /* ===== Type ===== */
+        .eyebrow {
+            font-family: var(--f-mono);
+            font-size: .70rem;
+            letter-spacing: .20em;
+            text-transform: uppercase;
+            color: var(--signal-light);
+            display: inline-flex;
+            align-items: center;
+            gap: .7em;
+        }
+        .eyebrow::before {
+            content: '';
+            width: 18px;
+            height: 1px;
+            background: var(--signal-light);
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .eyebrow--light {
+            color: var(--bone-dim);
+        }
+        .eyebrow--light::before {
+            background: var(--bone-dim);
+        }
+
+        .display-headline {
+            font-family: var(--f-display);
+            font-weight: 600;
+            letter-spacing: -.015em;
+            line-height: 1.05;
+            color: var(--bone);
+            margin: 0;
+        }
+        .display-headline em,
+        .accent-word {
+            font-family: var(--f-accent);
+            font-style: italic;
+            font-weight: 500;
+            color: var(--bone);
+        }
+        .display-headline--xl {
+            font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+        }
+        .display-headline--lg {
+            font-size: clamp(1.9rem, 3.8vw, 3.2rem);
+        }
+        .display-headline--md {
+            font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+        }
+
+        .section-lead {
+            color: var(--bone-dim);
+            font-weight: 300;
+            font-size: clamp(1rem, 1.5vw, 1.15rem);
+            line-height: 1.75;
+        }
+        .text-stone {
+            color: var(--stone);
+        }
+        .text-signal {
+            color: var(--signal-light);
+        }
+
+        .section-py {
+            padding-block: clamp(64px, 9vw, 132px);
+        }
+        .section-py-sm {
+            padding-block: clamp(40px, 6vw, 84px);
+        }
+
+        /* ===== Buttons ===== */
+        .btn {
+            border-radius: var(--radius);
+        }
+        .btn-stryvo {
+            --bs-btn-color: var(--ink);
+            --bs-btn-bg: var(--bone);
+            --bs-btn-border-color: var(--bone);
+            --bs-btn-hover-color: var(--ink);
+            --bs-btn-hover-bg: var(--signal-light);
+            --bs-btn-hover-border-color: var(--signal-light);
+            --bs-btn-active-color: var(--ink);
+            --bs-btn-active-bg: var(--signal);
+            --bs-btn-active-border-color: var(--signal);
+            --bs-btn-focus-shadow-rgb: 198, 93, 46;
+            --bs-btn-padding-x: 2rem;
+            --bs-btn-padding-y: .95rem;
+            font-family: var(--f-mono);
+            font-size: .70rem;
+            font-weight: 500;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            transition: background-color .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease), transform .4s var(--ease), box-shadow .4s var(--ease);
+        }
+        .btn-stryvo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(198, 93, 46, .18);
+        }
+
+        .btn-stryvo-outline {
+            --bs-btn-color: var(--bone);
+            --bs-btn-bg: transparent;
+            --bs-btn-border-color: var(--ink-line-strong);
+            --bs-btn-hover-color: var(--ink);
+            --bs-btn-hover-bg: var(--bone);
+            --bs-btn-hover-border-color: var(--bone);
+            --bs-btn-active-color: var(--ink);
+            --bs-btn-active-bg: var(--bone-dim);
+            --bs-btn-padding-x: 2rem;
+            --bs-btn-padding-y: .92rem;
+            font-family: var(--f-mono);
+            font-size: .70rem;
+            font-weight: 500;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            transition: all .4s var(--ease);
+        }
+
+        .link-arrow {
+            display: inline-flex;
+            align-items: center;
+            gap: .6rem;
+            font-family: var(--f-mono);
+            font-size: .72rem;
+            letter-spacing: .10em;
+            text-transform: uppercase;
+            color: var(--bone);
+            border-bottom: 1px solid var(--ink-line-strong);
+            padding-bottom: .4rem;
+            transition: border-color .35s var(--ease), color .35s var(--ease), gap .35s var(--ease);
+        }
+        .link-arrow:hover {
+            color: var(--signal-light);
+            border-color: var(--signal-light);
+            gap: .9rem;
+        }
+        .link-arrow svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+        }
+
+        .icon {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.4;
+            flex-shrink: 0;
+        }
+
+        /* ===== Underline grow ===== */
+        .u-grow {
+            position: relative;
+        }
+        .u-grow::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 100%;
+            bottom: -4px;
+            height: 1px;
+            background: var(--signal-light);
+            transition: right .4s var(--ease);
+        }
+        .u-grow:hover::after {
+            right: 0;
+        }
+
+        /* ===== Skip link ===== */
+        .skip-link {
+            position: absolute;
+            left: -999px;
+            top: auto;
+            background: var(--bone);
+            color: var(--ink);
+            padding: .9rem 1.4rem;
+            z-index: 2000;
+            font-family: var(--f-mono);
+            font-size: .8rem;
+            letter-spacing: .05em;
+        }
+        .skip-link:focus {
+            left: 16px;
+            top: 16px;
+        }
+
+        /* ===== Utility bar ===== */
+        .utility-bar {
+            background: var(--ink-raised);
+            border-bottom: 1px solid var(--ink-line);
+            text-align: center;
+            padding: .5rem 1rem;
+            font-family: var(--f-mono);
+            font-size: .66rem;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--stone);
+        }
+        .utility-bar strong {
+            color: var(--bone-dim);
+            font-weight: 500;
+        }
+
+        /* ===== Nav ===== */
+        .site-nav {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            background: transparent;
+            border-bottom: 1px solid transparent;
+            transition: background-color .5s var(--ease), border-color .5s var(--ease), backdrop-filter .5s var(--ease);
+        }
+        .site-nav.is-scrolled {
+            background: rgba(13, 12, 10, .88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom-color: var(--ink-line);
+        }
+        .site-nav__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-block: 1.1rem;
+        }
+        .site-nav__logo img {
+            height: 30px;
+            width: auto;
+            display: block;
+        }
+        .site-nav__links {
+            display: flex;
+            align-items: center;
+            gap: clamp(1.2rem, 2.2vw, 2.4rem);
+        }
+        .site-nav__links a {
+            font-family: var(--f-mono);
+            font-size: .74rem;
+            letter-spacing: .04em;
+            display: inline-flex;
+            align-items: baseline;
+            gap: .3rem;
+            padding-bottom: 4px;
+            color: var(--bone-dim);
+            transition: color .35s var(--ease);
+        }
+        .site-nav__links a:hover {
+            color: var(--bone);
+        }
+        .site-nav__links a.active {
+            color: var(--bone);
+            border-bottom: 1px solid var(--signal-light);
+        }
+        .site-nav__actions {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+        .site-nav__bag {
+            position: relative;
+            color: var(--bone);
+            display: inline-flex;
+        }
+        .site-nav__bag .icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .nav-toggle {
+            width: 38px;
+            height: 30px;
+            position: relative;
+            background: none;
+            border: 0;
+            padding: 0;
+            cursor: pointer;
+        }
+        .nav-toggle span {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 1.5px;
+            background: var(--bone);
+            transition: transform .4s var(--ease), opacity .4s var(--ease), top .4s var(--ease);
+        }
+        .nav-toggle span:nth-child(1) {
+            top: 8px;
+        }
+        .nav-toggle span:nth-child(2) {
+            top: 15px;
+        }
+        .nav-toggle span:nth-child(3) {
+            top: 22px;
+        }
+        .nav-toggle.is-open span:nth-child(1) {
+            top: 15px;
+            transform: rotate(45deg);
+        }
+        .nav-toggle.is-open span:nth-child(2) {
+            opacity: 0;
+        }
+        .nav-toggle.is-open span:nth-child(3) {
+            top: 15px;
+            transform: rotate(-45deg);
+        }
+
+        #mobileNav {
+            --bs-offcanvas-width: min(86vw, 380px);
+            background: var(--ink-raised);
+            color: var(--bone);
+            border-left: 1px solid var(--ink-line);
+        }
+        #mobileNav .offcanvas-header {
+            border-bottom: 1px solid var(--ink-line);
+            padding: 1.4rem var(--pad);
+        }
+        #mobileNav .offcanvas-body {
+            padding: 1.4rem var(--pad) 2rem;
+        }
+        .mobile-nav__links a {
+            display: flex;
+            align-items: baseline;
+            gap: .9rem;
+            padding: .85rem 0;
+            border-bottom: 1px solid var(--ink-line);
+            font-family: var(--f-display);
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: var(--bone);
+        }
+        .mobile-nav__links a .tag {
+            display: none;
+        }
+        .mobile-nav__social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2.4rem;
+        }
+        .mobile-nav__social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--ink-line-strong);
+            border-radius: 50%;
+            transition: border-color .3s var(--ease), background-color .3s var(--ease);
+            color: var(--bone);
+        }
+        .mobile-nav__social a:hover {
+            border-color: var(--signal-light);
+            background: var(--signal-tint);
+        }
+        .mobile-nav__social svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.6;
+        }
+
+        /* ===== Hero Slider ===== */
+        .hero-shell {
+            padding-top: clamp(16px, 2.4vw, 36px);
+            padding-bottom: 0;
+        }
+        .hero-slider-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .hero-slider-wrap .amazingslider-wrapper {
+            margin: 0 auto !important;
+        }
+        .hero-slider-wrap .amazingslider {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 4px 60px rgba(0, 0, 0, .45);
+        }
+        .hero-slider-wrap .amazingslider img {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+        .hero-slider-wrap .amazingslider .amazingslider-nav {
+            bottom: 18px !important;
+        }
+        .hero-slider-wrap .amazingslider .amazingslider-nav ul li {
+            width: 8px !important;
+            height: 8px !important;
+            border-radius: 50% !important;
+            background: rgba(236, 228, 214, .35) !important;
+            border: 0 !important;
+            margin: 0 6px !important;
+            transition: background .4s var(--ease), transform .4s var(--ease);
+        }
+        .hero-slider-wrap .amazingslider .amazingslider-nav ul li.amazingslider-nav-active {
+            background: var(--bone) !important;
+            transform: scale(1.4);
+        }
+        .hero-slider-wrap .amazingslider .amazingslider-thumbnails {
+            display: none !important;
+        }
+
+        /* ===== About Content ===== */
+        .about-block {
+            border-bottom: 1px solid var(--ink-line);
+            padding-block: clamp(48px, 7vw, 80px);
+        }
+        .about-block:last-of-type {
+            border-bottom: 0;
+        }
+        .about-block__number {
+            font-family: var(--f-mono);
+            font-size: .72rem;
+            letter-spacing: .12em;
+            color: var(--signal-light);
+            display: inline-block;
+            margin-bottom: .6rem;
+        }
+        .about-block__content {
+            max-width: 68ch;
+        }
+        .about-block__content p {
+            color: var(--bone-dim);
+            font-size: 1.02rem;
+            line-height: 1.8;
+            margin-bottom: 1.2rem;
+        }
+        .about-block__content p:last-child {
+            margin-bottom: 0;
+        }
+        .about-block__content strong {
+            color: var(--bone);
+            font-weight: 600;
+        }
+
+        /* ===== Values Grid ===== */
+        .value-card {
+            background: var(--ink-raised);
+            border: 1px solid var(--ink-line);
+            border-radius: var(--radius-lg);
+            padding: 2rem 1.8rem;
+            transition: border-color .4s var(--ease), transform .4s var(--ease), box-shadow .4s var(--ease);
+            height: 100%;
+        }
+        .value-card:hover {
+            border-color: var(--signal-light);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, .3);
+        }
+        .value-card .icon {
+            width: 36px;
+            height: 36px;
+            color: var(--signal-light);
+            margin-bottom: 1.2rem;
+        }
+        .value-card h3 {
+            font-family: var(--f-display);
+            font-weight: 600;
+            font-size: 1.15rem;
+            color: var(--bone);
+            margin: 0 0 .6rem;
+        }
+        .value-card p {
+            color: var(--stone);
+            font-size: .92rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* ===== Faculty ===== */
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .faculty-card {
+            background: var(--ink-raised);
+            border: 1px solid var(--ink-line);
+            border-radius: var(--radius-lg);
+            padding: 1.8rem 1.5rem;
+            text-align: center;
+            transition: border-color .4s var(--ease), transform .4s var(--ease);
+        }
+        .faculty-card:hover {
+            border-color: var(--signal-light);
+            transform: translateY(-3px);
+        }
+        .faculty-card__avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--ink-raised-2);
+            border: 1px solid var(--ink-line-strong);
+            margin: 0 auto .9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--f-display);
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--bone-dim);
+        }
+        .faculty-card h4 {
+            font-family: var(--f-display);
+            font-weight: 500;
+            font-size: 1rem;
+            color: var(--bone);
+            margin: 0 0 .2rem;
+        }
+        .faculty-card span {
+            font-size: .78rem;
+            color: var(--stone);
+            font-family: var(--f-mono);
+            letter-spacing: .04em;
+        }
+
+        /* ===== CTA band ===== */
+        .cta-band {
+            background: var(--ink-raised);
+            border-top: 1px solid var(--ink-line);
+            border-bottom: 1px solid var(--ink-line);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-band .motion-mark {
+            width: 200px;
+            height: 200px;
+            right: -30px;
+            bottom: -30px;
+            opacity: .05;
+            position: absolute;
+            pointer-events: none;
+        }
+        .cta-band h2 {
+            font-family: var(--f-display);
+            font-weight: 600;
+            color: var(--bone);
+            font-size: clamp(2rem, 5vw, 3.6rem);
+            line-height: 1.06;
+            letter-spacing: -.01em;
+            margin: 0 0 1rem;
+        }
+        .cta-band p {
+            color: var(--bone-dim);
+            max-width: 52ch;
+            margin: 0 auto 2.2rem;
+            font-size: 1.02rem;
+        }
+
+        .motion-mark {
+            opacity: .12;
+            color: var(--bone);
+            pointer-events: none;
+            flex-shrink: 0;
+        }
+        .motion-mark--deco {
+            width: 80px;
+            height: 80px;
+        }
+
+        /* ===== Footer ===== */
+        .site-footer {
+            padding-block: clamp(56px, 8vw, 96px) 0;
+        }
+        .footer-brand img {
+            height: 32px;
+            width: auto;
+            margin-bottom: 1.2rem;
+            display: block;
+        }
+        .footer-brand p {
+            color: var(--stone);
+            font-size: .9rem;
+            max-width: 34ch;
+            line-height: 1.75;
+        }
+        .footer-heading {
+            font-family: var(--f-mono);
+            font-size: .68rem;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--stone);
+            margin-bottom: 1.2rem;
+        }
+        .footer-links li {
+            margin-bottom: .7rem;
+        }
+        .footer-links a {
+            font-size: .9rem;
+            color: var(--bone-dim);
+            transition: color .3s var(--ease);
+        }
+        .footer-links a:hover {
+            color: var(--bone);
+        }
+
+        .newsletter-form {
+            display: flex;
+            align-items: flex-end;
+            gap: .75rem;
+            border-bottom: 1px solid var(--ink-line-strong);
+            padding-bottom: .5rem;
+        }
+        .newsletter-form input {
+            flex: 1;
+            background: transparent;
+            border: 0;
+            color: var(--bone);
+            font-family: var(--f-body);
+            font-size: .95rem;
+            padding: .4rem 0;
+        }
+        .newsletter-form input::placeholder {
+            color: var(--stone);
+        }
+        .newsletter-form input:focus {
+            outline: 0;
+        }
+        .newsletter-form button {
+            background: none;
+            border: 0;
+            color: var(--bone);
+            display: inline-flex;
+            padding: .3rem;
+            transition: transform .35s var(--ease), color .35s var(--ease);
+            cursor: pointer;
+        }
+        .newsletter-form button:hover {
+            color: var(--signal-light);
+            transform: translateX(3px);
+        }
+        .newsletter-note {
+            font-size: .76rem;
+            color: var(--signal-light);
+            margin-top: .7rem;
+            min-height: 1.2em;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: .8rem;
+            margin-top: 1.6rem;
+        }
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--ink-line-strong);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color .35s var(--ease), background-color .35s var(--ease), transform .35s var(--ease);
+            color: var(--bone);
+        }
+        .footer-social a:hover {
+            border-color: var(--signal-light);
+            background: var(--signal-tint);
+            transform: translateY(-2px);
+        }
+        .footer-social svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.6;
+            transition: stroke .3s var(--ease);
+        }
+        .footer-social a:hover svg {
+            stroke: var(--signal-light);
+        }
+
+        .footer-bottom {
+            margin-top: clamp(48px, 7vw, 80px);
+            border-top: 1px solid var(--ink-line);
+            padding-block: 1.6rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            justify-content: space-between;
+            font-family: var(--f-mono);
+            font-size: .70rem;
+            color: var(--stone);
+            letter-spacing: .04em;
+        }
+        .footer-bottom__legal {
+            display: flex;
+            gap: 1.6rem;
+        }
+        .footer-bottom__legal a {
+            color: var(--stone);
+            transition: color .3s var(--ease);
+        }
+        .footer-bottom__legal a:hover {
+            color: var(--bone-dim);
+        }
+
+        /* ===== Scroll reveal ===== */
+        [data-reveal] {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity .85s var(--ease), transform .85s var(--ease);
+        }
+        [data-reveal].is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 575.98px) {
+            .hero-slider-wrap .amazingslider {
+                border-radius: 0;
+            }
+            .value-card {
+                padding: 1.4rem 1.2rem;
+            }
+            .faculty-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            .faculty-card {
+                padding: 1.2rem 1rem;
+            }
+            .faculty-card__avatar {
+                width: 48px;
+                height: 48px;
+                font-size: 1rem;
+            }
+            .about-block__content p {
+                font-size: .94rem;
+            }
+            .footer-social a {
+                width: 36px;
+                height: 36px;
+            }
+            .footer-social svg {
+                width: 16px;
+                height: 16px;
+            }
+        }
+
+        @media (min-width: 576px) and (max-width: 991.98px) {
+            .hero-slider-wrap .amazingslider {
+                border-radius: var(--radius-lg);
+            }
+        }
+
+        @media (max-width: 991.98px) {
+            .site-nav__links {
+                display: none !important;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .nav-toggle {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <!-- ===== UTILITY BAR ===== -->
+    <div class="utility-bar">
+        <strong>FW26 Collection</strong> &nbsp;—&nbsp; Complimentary shipping on orders over $150
+    </div>
+
+    <!-- ===== NAV ===== -->
+    <header class="site-nav" id="siteNav">
+        <div class="container">
+            <div class="site-nav__inner">
+                <a href="index.html" class="site-nav__logo" aria-label="STRYVO — home">
+                    <img src="set.IMG/logooo.png" alt="STRYVO" />
+                </a>
+
+                <nav class="site-nav__links" aria-label="Primary">
+                    <a href="index.html">Home</a>
+                    <a href="aboutus.html" class="active">About</a>
+                    <a href="product.html">Collection</a>
+                    <a href="ordernow.html">Order</a>
+                    <a href="latest.html">Latest</a>
+                    <a href="updatenow.html">Updates</a>
+                    <a href="contectus.html">Contact</a>
+                </nav>
+
+                <div class="site-nav__actions">
+                    <a href="ordernow.html" class="site-nav__bag" aria-label="Order now">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                    </a>
+                    <button class="nav-toggle" id="navToggleBtn" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-expanded="false" aria-label="Open menu">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== MOBILE NAV ===== -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel">
+        <div class="offcanvas-header">
+            <span id="mobileNavLabel" class="site-nav__logo"><img src="set.IMG/logooo.png" alt="STRYVO" style="height:26px;" /></span>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <nav class="mobile-nav__links" aria-label="Mobile primary">
+                <a href="index.html">Home</a>
+                <a href="aboutus.html" class="active">About</a>
+                <a href="product.html">Collection</a>
+                <a href="ordernow.html">Order</a>
+                <a href="latest.html">Latest</a>
+                <a href="updatenow.html">Updates</a>
+                <a href="contectus.html">Contact</a>
+            </nav>
+            <div class="mobile-nav__social">
+                <a href="https://x.com/" aria-label="STRYVO on Twitter">
+                    <svg viewBox="0 0 24 24"><path d="M22 4.5a8.7 8.7 0 0 1-2.6.8 4.6 4.6 0 0 0 2-2.5 9 9 0 0 1-2.8 1.1 4.5 4.5 0 0 0-7.7 4.1A12.8 12.8 0 0 1 3 3.2a4.5 4.5 0 0 0 1.4 6A4.5 4.5 0 0 1 2.2 8v.1a4.5 4.5 0 0 0 3.6 4.4 4.5 4.5 0 0 1-2 .1 4.5 4.5 0 0 0 4.2 3.1 9 9 0 0 1-5.6 2 12.8 12.8 0 0 0 6.9 2c8.3 0 12.8-6.9 12.8-12.8v-.6a9.2 9.2 0 0 0 2.2-2.3z"/></svg>
+                </a>
+                <a href="https://www.youtube.com/" aria-label="STRYVO on YouTube">
+                    <svg viewBox="0 0 24 24"><path d="M21.5 7.5a2.5 2.5 0 0 0-1.8-1.8C18.1 5.2 12 5.2 12 5.2s-6.1 0-7.7.5a2.5 2.5 0 0 0-1.8 1.8C2 9.1 2 12 2 12s0 2.9.5 4.5a2.5 2.5 0 0 0 1.8 1.8c1.6.5 7.7.5 7.7.5s6.1 0 7.7-.5a2.5 2.5 0 0 0 1.8-1.8c.5-1.6.5-4.5.5-4.5s0-2.9-.5-4.5zM9.8 15V9l5.2 3z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/" aria-label="STRYVO on Instagram">
+                    <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="18.5" cy="5.5" r="1.2"/></svg>
+                </a>
+                <a href="https://www.facebook.com/" aria-label="STRYVO on Facebook">
+                    <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7h-2.6V12h2.6V9.8c0-2.6 1.5-4 3.9-4 1.1 0 2.3.2 2.3.2v2.5h-1.3c-1.3 0-1.7.8-1.7 1.6V12h2.9l-.5 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <main id="main">
+
+        <!-- ===== HERO SLIDER ===== -->
+        <section class="hero-shell">
+            <div class="hero-slider-wrap">
+                <div class="amazingslider-wrapper" id="amazingslider-wrapper-1" style="display:block;position:relative;max-width:1200px;margin:0px auto;">
+                    <div class="amazingslider" id="amazingslider-1" style="display:block;position:relative;margin:0 auto;">
+                        <ul class="amazingslider-slides" style="display:none;">
+                            <li><img src="images/BACKGROUND%20BANNER.jpg" alt="STRYVO — About Us" title="About STRYVO" /></li>
+                            <li><img src="images/BANNER%201.jpg" alt="STRYVO — Our Mission" title="Our Mission" /></li>
+                            <li><img src="images/BANNER%202.jpg" alt="STRYVO — Our Vision" title="Our Vision" /></li>
+                            <li><img src="images/BANNER%203.jpg" alt="STRYVO — Faculty" title="Faculty" /></li>
+                            <li><img src="images/BANNER%204.jpg" alt="STRYVO — Innovation" title="Innovation" /></li>
+                            <li><img src="images/BANNER%205.jpg" alt="STRYVO — Craft" title="Craft" /></li>
+                            <li><img src="images/BANNER%206.jpg" alt="STRYVO — Excellence" title="Excellence" /></li>
+                            <li><img src="images/BANNER%207.jpg" alt="STRYVO — Legacy" title="Legacy" /></li>
+                        </ul>
+                        <ul class="amazingslider-thumbnails" style="display:none;">
+                            <li><img src="images/BACKGROUND%20BANNER-tn.jpg" alt="About STRYVO" /></li>
+                            <li><img src="images/BANNER%201-tn.jpg" alt="Our Mission" /></li>
+                            <li><img src="images/BANNER%202-tn.jpg" alt="Our Vision" /></li>
+                            <li><img src="images/BANNER%203-tn.jpg" alt="Faculty" /></li>
+                            <li><img src="images/BANNER%204-tn.jpg" alt="Innovation" /></li>
+                            <li><img src="images/BANNER%205-tn.jpg" alt="Craft" /></li>
+                            <li><img src="images/BANNER%206-tn.jpg" alt="Excellence" /></li>
+                            <li><img src="images/BANNER%207-tn.jpg" alt="Legacy" /></li>
+                        </ul>
+                        <div class="amazingslider-engine"><a href="http://amazingslider.com" title="JavaScript Image Slideshow">JavaScript Image Slideshow</a></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ABOUT INTRO ===== -->
+        <section class="section-py">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10" data-reveal>
+                        <span class="eyebrow">About — 01</span>
+                        <h1 class="display-headline display-headline--xl mt-3">STRYVO <em>Institute</em></h1>
+                        <div class="about-block__content mt-4">
+                            <p>STRYVO is one of the most prestigious institutes in Karachi that supports the educational and career progression needs of more than <strong>500 students</strong> every year. The Institute aspires to be a center of excellence in Computer Sciences and technology, which acts as an effective agent of change and a model for others to emulate.</p>
+                            <p>The institute has been aspiring and experienced IT Professional since <strong>1991</strong>. We offer a wide range of Short-term and Long-term customized Training Courses suitable for small, medium and large-sized organizations. The courses start from basic Computer Literacy to Advanced Levels in Programming, Networking, Hardware, Multimedia resources and its applications. Well Equipped with computer labs that are also available to the students for drop-in use when classes are not in session.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== VISION & MISSION ===== -->
+        <section class="section-py" style="padding-top:0;">
+            <div class="container">
+                <div class="row g-4">
+
+                    <div class="col-md-6" data-reveal>
+                        <div class="value-card">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z"/><path d="M12 6v6l3 2"/></svg>
+                            <h3>Our Vision</h3>
+                            <p>With its focus on student success, <strong>STRYVO</strong> prides itself on its high quality offered programs being a trademark for more than two decades, offering a variety of courses preparing students for advanced studies and challenging positions in the government and business industry. The Institute aspires for the leadership role in pursuit of excellence in Programming, Networking, Hardware, Multimedia resources and its applications.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6" data-reveal>
+                        <div class="value-card">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 12h-4l-3 9-4-18-3 9H2"/></svg>
+                            <h3>Our Mission</h3>
+                            <p>STRYVO provides excellence in a broad range of outstanding accredited programs. Continually improving the quality of campus life for all members of the institute, providing personal and career growth opportunities for both students and members of the faculty and staff. Securing and maintaining professional acceleration for all appropriate programs. Supports faculty members who are effective teachers committed to a student-centered stimulating learning and research environment. Engages students in applied projects, innovative design and computing solution to real industry questions. Provides the physical space and modern facilities that benefits a premier technology institute.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== KNOW YOUR STRENGTHS ===== -->
+        <section class="about-block">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10" data-reveal>
+                        <span class="about-block__number">02</span>
+                        <h2 class="display-headline display-headline--lg">Know Your <em>Strengths</em></h2>
+                        <div class="about-block__content mt-3">
+                            <p>What are you good at? What do you enjoy? Understanding who you are and what you excel at is the first step towards discovering what you want to do in your future. Use the following to help you assess your personality type, interest and values related to career opportunities.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FACULTY ===== -->
+        <section class="about-block" style="border-bottom:0;">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10" data-reveal>
+                        <span class="about-block__number">03</span>
+                        <h2 class="display-headline display-headline--lg">Our <em>Faculty</em></h2>
+                        <div class="about-block__content mt-3">
+                            <p><strong>&ldquo;Innovation in STRYVO&rdquo;</strong> is highly considered at ITBW COLLEGE OF IT. We share Industry relevant Experiences both within and beyond the classes taught by our Expert Faculty Members &amp; IT Professionals who are Internationally Certified. Furthermore, we strive to attract faculty of outstanding talent and ability to provide the students a supporting and enabling environment. They transform beginners into Professionals who distinguish themselves by their professional competence, humanistic outlook and ethical rectitude. By polishing their skills, abilities to enable them to explore the exciting world of application development in Desktop, Web, Enterprise &amp; Mobile Application.</p>
+                        </div>
+
+                        <!-- Faculty grid -->
+                        <div class="faculty-grid">
+                            <div class="faculty-card">
+                                <div class="faculty-card__avatar">AS</div>
+                                <h4>Dr. A. Saeed</h4>
+                                <span>Computer Science</span>
+                            </div>
+                            <div class="faculty-card">
+                                <div class="faculty-card__avatar">MR</div>
+                                <h4>Prof. M. Raza</h4>
+                                <span>Networking &amp; Security</span>
+                            </div>
+                            <div class="faculty-card">
+                                <div class="faculty-card__avatar">FK</div>
+                                <h4>Dr. F. Khan</h4>
+                                <span>Multimedia &amp; Design</span>
+                            </div>
+                            <div class="faculty-card">
+                                <div class="faculty-card__avatar">NA</div>
+                                <h4>Prof. N. Ahmed</h4>
+                                <span>Software Engineering</span>
+                            </div>
+                            <div class="faculty-card">
+                                <div class="faculty-card__avatar">SH</div>
+                                <h4>Dr. S. Hassan</h4>
+                                <span>Data Science</span>
+                            </div>
+                            <div class="faculty-card">
+                                <div class="faculty-card__avatar">ZA</div>
+                                <h4>Prof. Z. Ali</h4>
+                                <span>Mobile Development</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CTA BAND ===== -->
+        <section class="cta-band section-py">
+            <svg class="motion-mark motion-mark--deco" viewBox="0 0 120 120" fill="none" stroke="currentColor" aria-hidden="true">
+                <path d="M20 100 A80 80 0 0 1 100 20" stroke-dasharray="2 4"/>
+                <path d="M20 100 L100 100 M20 100 L20 20"/>
+                <path d="M20 100 L86 34" stroke-width="1.2"/>
+                <circle cx="86" cy="34" r="2.5" fill="currentColor" stroke="none"/>
+            </svg>
+            <div class="container" data-reveal>
+                <h2>Join the <em>STRYVO</em> Community</h2>
+                <p class="mx-auto">Become part of a legacy of excellence. Explore our programs and start your journey today.</p>
+                <a href="ordernow.html" class="btn btn-stryvo">Get Started</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row gy-5">
+                <div class="col-lg-4">
+                    <div class="footer-brand">
+                        <img src="set.IMG/logooo.png" alt="STRYVO" style="width:180px;height:180px;object-fit:contain;" />
+                        <p>STRYVO engineers hoodies and jackets for those who don&rsquo;t stand still — cut with precision, finished with care, and made in small, considered runs.</p>
+                        <div class="footer-social">
+                            <a href="https://x.com/" aria-label="STRYVO on Twitter">
+                                <svg viewBox="0 0 24 24"><path d="M22 4.5a8.7 8.7 0 0 1-2.6.8 4.6 4.6 0 0 0 2-2.5 9 9 0 0 1-2.8 1.1 4.5 4.5 0 0 0-7.7 4.1A12.8 12.8 0 0 1 3 3.2a4.5 4.5 0 0 0 1.4 6A4.5 4.5 0 0 1 2.2 8v.1a4.5 4.5 0 0 0 3.6 4.4 4.5 4.5 0 0 1-2 .1 4.5 4.5 0 0 0 4.2 3.1 9 9 0 0 1-5.6 2 12.8 12.8 0 0 0 6.9 2c8.3 0 12.8-6.9 12.8-12.8v-.6a9.2 9.2 0 0 0 2.2-2.3z"/></svg>
+                            </a>
+                            <a href="https://www.youtube.com/" aria-label="STRYVO on YouTube">
+                                <svg viewBox="0 0 24 24"><path d="M21.5 7.5a2.5 2.5 0 0 0-1.8-1.8C18.1 5.2 12 5.2 12 5.2s-6.1 0-7.7.5a2.5 2.5 0 0 0-1.8 1.8C2 9.1 2 12 2 12s0 2.9.5 4.5a2.5 2.5 0 0 0 1.8 1.8c1.6.5 7.7.5 7.7.5s6.1 0 7.7-.5a2.5 2.5 0 0 0 1.8-1.8c.5-1.6.5-4.5.5-4.5s0-2.9-.5-4.5zM9.8 15V9l5.2 3z"/></svg>
+                            </a>
+                            <a href="https://www.instagram.com/" aria-label="STRYVO on Instagram">
+                                <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="18.5" cy="5.5" r="1.2"/></svg>
+                            </a>
+                            <a href="https://www.facebook.com/" aria-label="STRYVO on Facebook">
+                                <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7h-2.6V12h2.6V9.8c0-2.6 1.5-4 3.9-4 1.1 0 2.3.2 2.3.2v2.5h-1.3c-1.3 0-1.7.8-1.7 1.6V12h2.9l-.5 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-2">
+                    <div class="footer-heading">Explore</div>
+                    <ul class="footer-links">
+                        <li><a href="index.html" class="u-grow">Home</a></li>
+                        <li><a href="aboutus.html" class="u-grow">About</a></li>
+                        <li><a href="product.html" class="u-grow">Collection</a></li>
+                        <li><a href="latest.html" class="u-grow">Latest</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-lg-2">
+                    <div class="footer-heading">Support</div>
+                    <ul class="footer-links">
+                        <li><a href="ordernowform.html" class="u-grow">Order Now</a></li>
+                        <li><a href="updatenow.html" class="u-grow">Updates</a></li>
+                        <li><a href="contectus.html" class="u-grow">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="footer-heading">Stay Informed</div>
+                    <p class="text-stone" style="font-size:.9rem;">Early access to new drops, restocks, and exclusive releases — no noise, just the essentials.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Email address" aria-label="Email address" required />
+                        <button type="submit" aria-label="Subscribe">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="width:20px;height:20px;"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </button>
+                    </form>
+                    <p class="newsletter-note" id="newsletterNote" aria-live="polite"></p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; <span id="year">2026</span> STRYVO. All rights reserved.</span>
+                <div class="footer-bottom__legal">
+                    <a href="index.html">Privacy Policy</a>
+                    <a href="index.html">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    </script>
+
+    <script>
+        (function() {
+            'use strict';
+
+            /* Footer year */
+            var y = document.getElementById('year');
+            if (y) y.textContent = new Date().getFullYear();
+
+            /* Nav scroll state */
+            var nav = document.getElementById('siteNav');
+
+            function onScroll() {
+                if (!nav) return;
+                if (window.scrollY > 24) nav.classList.add('is-scrolled');
+                else nav.classList.remove('is-scrolled');
+            }
+            onScroll();
+            window.addEventListener('scroll', onScroll, { passive: true });
+
+            /* Mobile nav toggle */
+            var mobileNav = document.getElementById('mobileNav');
+            var toggleBtn = document.getElementById('navToggleBtn');
+            if (mobileNav && toggleBtn) {
+                mobileNav.addEventListener('show.bs.offcanvas', function() {
+                    toggleBtn.classList.add('is-open');
+                    toggleBtn.setAttribute('aria-expanded', 'true');
+                });
+                mobileNav.addEventListener('hidden.bs.offcanvas', function() {
+                    toggleBtn.classList.remove('is-open');
+                    toggleBtn.setAttribute('aria-expanded', 'false');
+                });
+            }
+
+            /* Scroll reveal */
+            var revealEls = document.querySelectorAll('[data-reveal]');
+            var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if ('IntersectionObserver' in window && revealEls.length && !reduceMotion) {
+                var io = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry, i) {
+                        if (entry.isIntersecting) {
+                            setTimeout(function() {
+                                entry.target.classList.add('is-visible');
+                            }, (i % 5) * 70);
+                            io.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+                revealEls.forEach(function(el) { io.observe(el); });
+            } else {
+                revealEls.forEach(function(el) { el.classList.add('is-visible'); });
+            }
+
+            /* Newsletter */
+            var form = document.getElementById('newsletterForm');
+            var note = document.getElementById('newsletterNote');
+            if (form && note) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    var input = form.querySelector('input[type="email"]');
+                    if (input && input.value) {
+                        note.textContent = "You're on the list.";
+                        form.reset();
+                        setTimeout(function() { note.textContent = ''; }, 4000);
+                    }
+                });
+            }
+
+        })();
+    </script>
+
+</body>
+</html>
